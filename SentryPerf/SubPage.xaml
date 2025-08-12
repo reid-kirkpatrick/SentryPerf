@@ -1,17 +1,341 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage x:Class="SentryPerf.SubPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SentryPerf.SubPage"
+             xmlns:local="clr-namespace:SentryPerf"
+             x:Name="_subPage"
              Title="SubPage">
-    <VerticalStackLayout VerticalOptions="Center">
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
 
-		<Button
-			Text="Go Back"
-			Clicked="OnGoBackClicked"
-			HorizontalOptions="Fill" />
-	</VerticalStackLayout>
+	<Grid ColumnDefinitions="32,*,32" RowDefinitions="Auto,*">
+
+		<ContentView>
+
+			<Label FontAttributes="Bold"
+			       FontSize="24"
+			       HorizontalOptions="Center"
+			       Text="&lt;"
+			       VerticalOptions="Center" />
+
+			<ContentView.GestureRecognizers>
+				<TapGestureRecognizer Tapped="OnGoBackClicked" />
+			</ContentView.GestureRecognizers>
+		</ContentView>
+
+		<IndicatorView Grid.Column="1"
+		               Count="5"
+		               HorizontalOptions="Center"
+		               IndicatorSize="16"
+		               Position="{Binding Position, Source={Reference _subPage}, x:DataType={x:Type local:SubPage}}" />
+
+		<!--#region PAGE ONE-->
+		<ScrollView x:Name="_pageOne"
+		            Grid.Row="1"
+		            Grid.ColumnSpan="3">
+
+			<VerticalStackLayout BindableLayout.ItemsSource="{Binding Items, Source={Reference _subPage}, x:DataType={x:Type local:SubPage}}">
+
+				<BindableLayout.ItemTemplate>
+					<DataTemplate x:DataType="x:String">
+
+						<Grid Padding="8,8,8,0">
+
+							<Border Padding="8"
+							        BackgroundColor="#20808080"
+							        StrokeShape="RoundRectangle 8">
+
+								<Grid ColumnDefinitions="*,*,*,*,*">
+
+									<Ellipse Fill="Red"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="1"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="PAGE ONE"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="2"
+									         Fill="Green"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="3"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="{Binding}"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="4"
+									         Fill="Blue"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+								</Grid>
+
+							</Border>
+
+						</Grid>
+
+					</DataTemplate>
+				</BindableLayout.ItemTemplate>
+
+			</VerticalStackLayout>
+
+		</ScrollView>
+		<!--#endregion PAGE ONE-->
+
+		<!--#region PAGE TWO-->
+		<ScrollView x:Name="_pageTwo"
+		            Grid.Row="1"
+		            Grid.ColumnSpan="3"
+		            IsVisible="False">
+
+			<VerticalStackLayout BindableLayout.ItemsSource="{Binding Items, Source={Reference _subPage}, x:DataType={x:Type local:SubPage}}">
+
+				<BindableLayout.ItemTemplate>
+					<DataTemplate x:DataType="x:String">
+
+						<Grid Padding="8,8,8,0">
+
+							<Border Padding="8"
+							        BackgroundColor="#20808080"
+							        StrokeShape="RoundRectangle 8">
+
+								<Grid ColumnDefinitions="*,*,*,*,*">
+
+									<Ellipse Fill="OrangeRed"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="1"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="PAGE TWO"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="2"
+									         Fill="GreenYellow"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="3"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="{Binding}"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="4"
+									         Fill="BlueViolet"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+								</Grid>
+
+							</Border>
+
+						</Grid>
+
+					</DataTemplate>
+				</BindableLayout.ItemTemplate>
+
+			</VerticalStackLayout>
+
+		</ScrollView>
+		<!--#endregion PAGE TWO-->
+
+		<!--#region PAGE THREE-->
+		<ScrollView x:Name="_pageThree"
+		            Grid.Row="1"
+		            Grid.ColumnSpan="3"
+		            IsVisible="False">
+
+			<VerticalStackLayout BindableLayout.ItemsSource="{Binding Items, Source={Reference _subPage}, x:DataType={x:Type local:SubPage}}">
+
+				<BindableLayout.ItemTemplate>
+					<DataTemplate x:DataType="x:String">
+
+						<Grid Padding="8,8,8,0">
+
+							<Border Padding="8"
+							        BackgroundColor="#20808080"
+							        StrokeShape="RoundRectangle 8">
+
+								<Grid ColumnDefinitions="*,*,*,*,*">
+
+									<Ellipse Fill="Cyan"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="1"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="PAGE THREE"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="2"
+									         Fill="Magenta"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="3"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="{Binding}"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="4"
+									         Fill="Yellow"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+								</Grid>
+
+							</Border>
+
+						</Grid>
+
+					</DataTemplate>
+				</BindableLayout.ItemTemplate>
+
+			</VerticalStackLayout>
+
+		</ScrollView>
+		<!--#endregion PAGE THREE-->
+
+		<!--#region PAGE FOUR-->
+		<ScrollView x:Name="_pageFour"
+		            Grid.Row="1"
+		            Grid.ColumnSpan="3"
+		            IsVisible="False">
+
+			<VerticalStackLayout BindableLayout.ItemsSource="{Binding Items, Source={Reference _subPage}, x:DataType={x:Type local:SubPage}}">
+
+				<BindableLayout.ItemTemplate>
+					<DataTemplate x:DataType="x:String">
+
+						<Grid Padding="8,8,8,0">
+
+							<Border Padding="8"
+							        BackgroundColor="#20808080"
+							        StrokeShape="RoundRectangle 8">
+
+								<Grid ColumnDefinitions="*,*,*,*,*">
+
+									<Ellipse Fill="DarkRed"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="1"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="PAGE FOUR"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="2"
+									         Fill="DarkGreen"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="3"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="{Binding}"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="4"
+									         Fill="DarkBlue"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+								</Grid>
+
+							</Border>
+
+						</Grid>
+
+					</DataTemplate>
+				</BindableLayout.ItemTemplate>
+
+			</VerticalStackLayout>
+
+		</ScrollView>
+		<!--#endregion PAGE FOUR-->
+
+		<!--#region PAGE FIVE-->
+		<ScrollView x:Name="_pageFive"
+		            Grid.Row="1"
+		            Grid.ColumnSpan="3"
+		            IsVisible="False">
+
+			<VerticalStackLayout BindableLayout.ItemsSource="{Binding Items, Source={Reference _subPage}, x:DataType={x:Type local:SubPage}}">
+
+				<BindableLayout.ItemTemplate>
+					<DataTemplate x:DataType="x:String">
+
+						<Grid Padding="8,8,8,0">
+
+							<Border Padding="8"
+							        BackgroundColor="#20808080"
+							        StrokeShape="RoundRectangle 8">
+
+								<Grid ColumnDefinitions="*,*,*,*,*">
+
+									<Ellipse Fill="DarkCyan"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="1"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="PAGE FIVE"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="2"
+									         Fill="DarkMagenta"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+									<Label Grid.Column="3"
+									       FontSize="18"
+									       HorizontalOptions="Center"
+									       Text="{Binding}"
+									       TextColor="#80808080" />
+
+									<Ellipse Grid.Column="4"
+									         Fill="Goldenrod"
+									         HorizontalOptions="Center"
+									         VerticalOptions="Fill"
+									         WidthRequest="{Binding Height, Source={RelativeSource Self}}" />
+
+								</Grid>
+
+							</Border>
+
+						</Grid>
+
+					</DataTemplate>
+				</BindableLayout.ItemTemplate>
+
+			</VerticalStackLayout>
+
+		</ScrollView>
+		<!--#endregion PAGE FIVE-->
+
+	</Grid>
+
 </ContentPage>

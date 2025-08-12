@@ -2,31 +2,25 @@
 {
 	public partial class MainPage : ContentPage
 	{
-		int count = 0;
-
 		public MainPage()
 		{
 			InitializeComponent();
+
+			var navigate = new ToolbarItem { Text = "Navigate" };
+			navigate.Clicked += OnNavigateClicked;
+			ToolbarItems.Add(navigate);
+
+			var submitReport = new ToolbarItem { Text = "Submit" };
+			submitReport.Clicked += OnSubmitReportClicked;
+			ToolbarItems.Add(submitReport);
 		}
 
-		private void OnCounterClicked(object? sender, EventArgs e)
-		{
-			count++;
-
-			if (count == 1)
-				CounterBtn.Text = $"Clicked {count} time";
-			else
-				CounterBtn.Text = $"Clicked {count} times";
-
-			SemanticScreenReader.Announce(CounterBtn.Text);
-		}
-
-		private async void OnNavigateClicked(object sender, EventArgs e)
+		private async void OnNavigateClicked(object? sender, EventArgs e)
 		{
 			await Shell.Current.Navigation.PushModalAsync(new SubPage());
 		}
 
-		private void OnSubmitReportClicked(object sender, EventArgs e)
+		private void OnSubmitReportClicked(object? sender, EventArgs e)
 		{
 			SentrySdk.CaptureMessage("This is a test error", SentryLevel.Error);
 		}

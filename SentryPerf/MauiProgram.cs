@@ -9,6 +9,7 @@ namespace SentryPerf
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+				// comment out Sentry initialization to compare performance
                 .UseSentry(options =>
                 {
                     options.Dsn = "***";
