@@ -30,7 +30,17 @@
                 SemanticProperties.Hint="Counts the number of times you click"
                 Clicked="OnCounterClicked"
                 HorizontalOptions="Fill" />
-        </VerticalStackLayout>
+
+			<Button
+				Text="Navigate"
+				Clicked="OnNavigateClicked"
+				HorizontalOptions="Fill" />
+
+			<Button
+				Text="Submit Report"
+				Clicked="OnSubmitReportClicked"
+				HorizontalOptions="Fill" />
+		</VerticalStackLayout>
     </ScrollView>
 
 </ContentPage>
